@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+# secrets
+.dev.vars*
+.env*
+# your financial data: never commit
+csv/
+*.csv
+seed.sql
+presets.sql
+*.sqlite
+backups/

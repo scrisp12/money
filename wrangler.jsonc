@@ -1,0 +1,9 @@
+{
+  "name": "money-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [{ "binding": "DB", "database_name": "money", "database_id": "26e75521-12c6-478c-9997-540aea137745" }],
+  // UTC. 01:00 = 5pm Pacific standard time (6pm during daylight time)
+  "triggers": { "crons": ["0 1 * * *"] },
+  "observability": { "enabled": true }
+}

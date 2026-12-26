@@ -1,0 +1,13 @@
+{
+  "name": "money",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --test-scheduled",
+    "db:local": "wrangler d1 migrations apply money --local",
+    "deploy": "wrangler d1 migrations apply money --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
