@@ -1,0 +1,22 @@
+name: Update ERD
+on:
+  push:
+    branches: [main]
+    paths: ['migrations/**', 'scripts/erd.py', '.github/workflows/erd.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  erd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/erd.py
+      - name: Commit if changed
+        run: |
+          git add docs/erd.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update ERD [skip ci]"
+          git push
